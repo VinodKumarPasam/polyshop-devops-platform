@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+*.key
+*.pem
+order-service
+order-service-linux
+coverage.out
+*.test
+Dockerfile

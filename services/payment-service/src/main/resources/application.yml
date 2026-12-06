@@ -1,0 +1,55 @@
+server:
+  port: ${PORT:5004}
+  shutdown: graceful
+
+spring:
+  application:
+    name: payment-service
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  datasource:
+    url: jdbc:h2:mem:payment_db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+# Spring Boot Actuator Configuration for Container Health Probes
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+      base-path: /actuator
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.shopcloud.payment: INFO
+    org.springframework.web: INFO
+  pattern:
+    console: '{"timestamp":"%d{yyyy-MM-dd''T''HH:mm:ss.SSSXXX}","service":"payment-service","level":"%p","thread":"%t","logger":"%c{1}","message":"%replace(%m){''[\r\n]'',''''}","exception":"%replace(%wEx){''[\r\n]'','' ''}"}%nopex%n'
+
+# Business Configuration
+payment:
+  gateway:
+    provider: ${PAYMENT_GATEWAY_PROVIDER:mock}
+    timeout-seconds: ${PAYMENT_GATEWAY_TIMEOUT:5}
+    auto-capture: ${PAYMENT_AUTO_CAPTURE:true}

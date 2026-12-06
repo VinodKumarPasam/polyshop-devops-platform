@@ -1,0 +1,37 @@
+# Enforce consistent line endings across Windows, Linux, and macOS
+* text=auto
+
+# Shell scripts MUST keep LF line endings to avoid "/bin/bash^M: bad interpreter" errors inside Linux Docker containers
+*.sh text eol=lf
+
+# Batch and PowerShell scripts on Windows
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Source code files
+*.js text eol=lf
+*.ts text eol=lf
+*.jsx text eol=lf
+*.tsx text eol=lf
+*.json text eol=lf
+*.py text eol=lf
+*.go text eol=lf
+*.java text eol=lf
+*.xml text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+# Certificates and Keys
+*.crt text eol=lf
+*.key text eol=lf
+*.cnf text eol=lf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.jar binary
+*.war binary

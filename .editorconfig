@@ -1,0 +1,32 @@
+# EditorConfig helps maintain consistent coding styles across polyglot microservices
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Python (PEP 8 standard: 4 spaces)
+[*.py]
+indent_size = 4
+
+# Go (Standard Go formatting: Tabs)
+[*.go]
+indent_style = tab
+indent_size = 4
+
+# Java (Google / Spring standard: 4 spaces)
+[*.java]
+indent_size = 4
+
+# Shell scripts (LF line endings are critical for Linux containers)
+[*.sh]
+end_of_line = lf
+indent_size = 2
+
+# Markdown documentation
+[*.md]
+trim_trailing_whitespace = false

@@ -1,0 +1,96 @@
+[req]
+default_bits       = 2048
+prompt             = no
+default_md         = sha256
+distinguished_name = req_distinguished_name
+
+[req_distinguished_name]
+C  = US
+ST = California
+L  = San Francisco
+O  = ShopCloud
+OU = DevOps
+
+# Extensions for Root CA
+[v3_ca]
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always,issuer
+basicConstraints       = critical, CA:true
+keyUsage               = critical, digitalSignature, cRLSign, keyCertSign
+
+# SAN extensions for auth-service
+[auth_service_san]
+basicConstraints       = CA:FALSE
+keyUsage               = critical, digitalSignature, keyEncipherment
+extendedKeyUsage       = serverAuth, clientAuth
+subjectAltName         = @auth_service_alt_names
+
+[auth_service_alt_names]
+DNS.1 = localhost
+DNS.2 = auth-service
+DNS.3 = auth-service.shopcloud
+DNS.4 = auth-service.shopcloud.svc
+DNS.5 = auth-service.shopcloud.svc.cluster.local
+IP.1  = 127.0.0.1
+
+# SAN extensions for product-service
+[product_service_san]
+basicConstraints       = CA:FALSE
+keyUsage               = critical, digitalSignature, keyEncipherment
+extendedKeyUsage       = serverAuth, clientAuth
+subjectAltName         = @product_service_alt_names
+
+[product_service_alt_names]
+DNS.1 = localhost
+DNS.2 = product-service
+DNS.3 = product-service.shopcloud
+DNS.4 = product-service.shopcloud.svc
+DNS.5 = product-service.shopcloud.svc.cluster.local
+IP.1  = 127.0.0.1
+
+# SAN extensions for order-service
+[order_service_san]
+basicConstraints       = CA:FALSE
+keyUsage               = critical, digitalSignature, keyEncipherment
+extendedKeyUsage       = serverAuth, clientAuth
+subjectAltName         = @order_service_alt_names
+
+[order_service_alt_names]
+DNS.1 = localhost
+DNS.2 = order-service
+DNS.3 = order-service.shopcloud
+DNS.4 = order-service.shopcloud.svc
+DNS.5 = order-service.shopcloud.svc.cluster.local
+IP.1  = 127.0.0.1
+
+# SAN extensions for payment-service
+[payment_service_san]
+basicConstraints       = CA:FALSE
+keyUsage               = critical, digitalSignature, keyEncipherment
+extendedKeyUsage       = serverAuth, clientAuth
+subjectAltName         = @payment_service_alt_names
+
+[payment_service_alt_names]
+DNS.1 = localhost
+DNS.2 = payment-service
+DNS.3 = payment-service.shopcloud
+DNS.4 = payment-service.shopcloud.svc
+DNS.5 = payment-service.shopcloud.svc.cluster.local
+IP.1  = 127.0.0.1
+
+# SAN extensions for API gateway / Ingress
+[gateway_san]
+basicConstraints       = CA:FALSE
+keyUsage               = critical, digitalSignature, keyEncipherment
+extendedKeyUsage       = serverAuth, clientAuth
+subjectAltName         = @gateway_alt_names
+
+[gateway_alt_names]
+DNS.1 = localhost
+DNS.2 = api.shopcloud.local
+DNS.3 = shopcloud.local
+DNS.4 = api-gateway
+DNS.5 = api-gateway.shopcloud
+DNS.6 = api-gateway.shopcloud.svc.cluster.local
+IP.1  = 127.0.0.1
+

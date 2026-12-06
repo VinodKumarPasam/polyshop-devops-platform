@@ -1,0 +1,8 @@
+*.env
+Dockerfile
+*.git
+.env.*
+*.test
+auth-service
+dist
+node_modules

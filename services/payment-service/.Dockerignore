@@ -1,0 +1,9 @@
+target/
+.git/
+*.env
+*.env.* 
+Dockerfile
+*.key
+*.p12
+*.jks
+*.pem
